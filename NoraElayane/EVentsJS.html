@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            background-color: rgb(142, 186, 224);
+            border-radius: 10px;
+            padding: 5px;
+                display: flex;
+                flex-direction: column;
+        }
+        h3{
+            padding: 1px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        p{
+            background-color: rgb(137, 237, 185);
+            border-radius: 10px;
+            padding: 5px;
+        }
+        input{
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<input type="text" id="input">
+<body>
+    <script>
+        let principalinput = document.querySelector("#input") ;
+        let inp ; 
+        let post ;      
+        principalinput.addEventListener("keydown" , function (event){
+            if(event.code === "Enter"){
+                let i = 1 ;
+                post = document.createElement("div")  ;
+                parent = document.querySelector("body") ;
+                parent.appendChild(post) ;
+                let title = document.createElement("h3") ;
+                title.innerText = principalinput.value ;
+                post.appendChild(title) ;
+                inp = document.createElement("input") ; 
+                inp.setAttribute("onkeydown" , "comment(this)") ;
+                post.appendChild(inp) ; 
+                inp.innerText = ""
+                let divv  = document.createElement("div") ;
+                // divv.setAttribute(id , "divv") ;
+                title.after(divv) 
+                
+
+     
+        //      inp.addEventListener("keydown" , function (event){
+        //     if(event.code === "Enter"){
+        //         let inputvalue = document.querySelector("#inputvalue") ;
+        //          inputvalue.setAttribute("onkeydown" , "comment(this)") ;
+        //         let comment = document.createElement("p") ;
+        //         comment.innerText = inputvalue.value ; 
+        //         title.after(comment) 
+        //         inputvalue.innerText = ""  
+        // }
+    //  })     
+              
+    
+        }
+     })
+     function comment(elem){
+        if(event.code == "Enter"){
+            let div = document.querySelector("divv") ;
+            let comment = document.createElement("p") ;
+            comment.innerText = elem.value ; 
+            elem.parentElement.children[1].appendChild(comment)
+            // div.appendChild(comment)
+        }
+     } 
+    </script>
+</body>
+</html>
